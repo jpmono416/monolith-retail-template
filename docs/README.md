@@ -4,13 +4,15 @@ Operational docs for humans and AI agents. Cursor rules (`.cursor/rules/*.mdc`) 
 
 ## Quick start
 
-| I want to… | Read |
-|------------|------|
-| Set up locally | [workflows/development.md](./workflows/development.md) |
-| Start a feature | [workflows/spec-driven-development.md](./workflows/spec-driven-development.md) |
+
+| I want to…        | Read                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------ |
+| Set up locally    | [workflows/development.md](./workflows/development.md)                               |
+| Start a feature   | [workflows/spec-driven-development.md](./workflows/spec-driven-development.md)       |
 | Implement with AI | [workflows/ai-implementation-workflow.md](./workflows/ai-implementation-workflow.md) |
-| Open a PR | [workflows/pull-request-workflow.md](./workflows/pull-request-workflow.md) |
-| Deploy | [workflows/deployment-workflow.md](./workflows/deployment-workflow.md) |
+| Open a PR         | [workflows/pull-request-workflow.md](./workflows/pull-request-workflow.md)           |
+| Deploy            | [workflows/deployment-workflow.md](./workflows/deployment-workflow.md)               |
+
 
 ## Structure
 
@@ -26,12 +28,14 @@ docs/
 
 Agent prompts, workflows, and templates: [.ai/](../.ai/)
 
-| Path | Purpose |
-|------|---------|
-| `.ai/prompts/` | Copy-paste agent system prompts |
-| `.ai/workflows/` | Product → release lifecycles |
+
+| Path             | Purpose                          |
+| ---------------- | -------------------------------- |
+| `.ai/prompts/`   | Copy-paste agent system prompts  |
+| `.ai/workflows/` | Product → release lifecycles     |
 | `.ai/standards/` | Agent behaviour and expectations |
-| `.ai/templates/` | Compact spec templates |
+| `.ai/templates/` | Compact spec templates           |
+
 
 ## Architecture map
 

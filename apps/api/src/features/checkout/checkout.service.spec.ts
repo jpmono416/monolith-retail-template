@@ -9,7 +9,7 @@ describe('CheckoutService', () => {
 
     const result = await service.createMockOrder({
       email: 'customer@example.com',
-      items: [{ productId: 'frostfang-dice', quantity: 2 }],
+      items: [{ productId: 'amethyst-pendant', quantity: 2 }],
     });
 
     expect(result.email).toBe('customer@example.com');
@@ -40,7 +40,7 @@ describe('CheckoutService', () => {
     await expect(
       service.createMockOrder({
         email: 'customer@example.com',
-        items: [{ productId: 'frostfang-dice', quantity: 1 }],
+        items: [{ productId: 'amethyst-pendant', quantity: 1 }],
       }),
     ).rejects.toBeInstanceOf(InternalServerErrorException);
   });

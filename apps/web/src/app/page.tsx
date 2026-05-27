@@ -8,7 +8,7 @@ export default function HomePage() {
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-8 sm:gap-16 sm:px-6 sm:py-10 md:px-8 md:py-14">
       <section className="bg-card text-card-foreground rounded-2xl border p-6 sm:p-8 md:p-12">
         <p className="text-muted-foreground text-sm tracking-wide uppercase">
-          Independent local game shop
+          Independent mystical gift shop · Shrewsbury
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight break-words sm:text-4xl md:text-5xl">
           {businessInfo.name}

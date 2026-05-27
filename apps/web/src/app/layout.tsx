@@ -11,7 +11,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: `${APP_NAME} | The Enchanted Labyrinth`,
   description:
-    'Discover The Enchanted Labyrinth: a local tabletop and fantasy game shop with curated products and a welcoming in-store experience.',
+    'Discover The Enchanted Labyrinth on St Alkmond\'s Place, Shrewsbury — crystals, incense, jewellery, gifts and a welcoming mystical shop experience.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,5 +1,9 @@
+@import 'tailwindcss';
 @import '@monolith/ui/globals.css';
-@source "../../../packages/ui/src/**/*.{ts,tsx}";
+
+/* Scan web app + shared UI (paths relative to this file). */
+@source '../**/*.{ts,tsx}';
+@source '../../../../packages/ui/src/**/*.{ts,tsx}';
 
 @theme inline {
   --color-background: hsl(var(--background));

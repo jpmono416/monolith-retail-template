@@ -4,16 +4,18 @@ Foundational monorepo for the Monolith AI-Native Engineering Platform.
 
 ## Stack
 
-| Layer | Technology |
-| --- | --- |
-| Monorepo | Turborepo + pnpm workspaces |
-| Web | Next.js, TypeScript, Tailwind CSS, shadcn/ui (`@monolith/ui`) |
-| API | NestJS, Prisma, BullMQ, Redis |
-| Mobile | Expo (React Native) |
-| Database | PostgreSQL (Supabase in production) |
-| Cache/queues | Redis + BullMQ (Upstash in production) |
-| Testing | Vitest, Playwright |
-| Deployment | Vercel (web), Railway (api), Supabase, Upstash |
+
+| Layer        | Technology                                                    |
+| ------------ | ------------------------------------------------------------- |
+| Monorepo     | Turborepo + pnpm workspaces                                   |
+| Web          | Next.js, TypeScript, Tailwind CSS, shadcn/ui (`@monolith/ui`) |
+| API          | NestJS, Prisma, BullMQ, Redis                                 |
+| Mobile       | Expo (React Native)                                           |
+| Database     | PostgreSQL (Supabase in production)                           |
+| Cache/queues | Redis + BullMQ (Upstash in production)                        |
+| Testing      | Vitest, Playwright                                            |
+| Deployment   | Vercel (web), Railway (api), Supabase, Upstash                |
+
 
 ## Prerequisites
 
@@ -42,11 +44,13 @@ pnpm db:generate
 pnpm dev
 ```
 
-| Service | URL |
-| --- | --- |
-| Web | http://localhost:3000 |
-| API | http://localhost:3001 |
-| API health | http://localhost:3001/api/health |
+
+| Service    | URL                                                                  |
+| ---------- | -------------------------------------------------------------------- |
+| Web        | [http://localhost:3000](http://localhost:3000)                       |
+| API        | [http://localhost:3001](http://localhost:3001)                       |
+| API health | [http://localhost:3001/api/health](http://localhost:3001/api/health) |
+
 
 ### Docker Compose (recommended)
 
@@ -125,12 +129,14 @@ Components are consumed by apps via `@monolith/ui`.
 
 ## Deployment
 
-| Target | App | Notes |
-| --- | --- | --- |
-| Vercel | `apps/web` | Root: monorepo; see `apps/web/vercel.json` |
-| Railway | `apps/api` | See `infrastructure/railway/` |
-| Supabase | Database | Set `DATABASE_URL` / `DIRECT_URL` |
-| Upstash | Redis | Set `REDIS_URL` |
+
+| Target   | App        | Notes                                      |
+| -------- | ---------- | ------------------------------------------ |
+| Vercel   | `apps/web` | Root: monorepo; see `apps/web/vercel.json` |
+| Railway  | `apps/api` | See `infrastructure/railway/`              |
+| Supabase | Database   | Set `DATABASE_URL` / `DIRECT_URL`          |
+| Upstash  | Redis      | Set `REDIS_URL`                            |
+
 
 ## License
 

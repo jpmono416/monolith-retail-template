@@ -23,8 +23,8 @@ test('mobile visitor can add to basket and complete mock checkout', async ({ pag
         totalLabel: '£18.00',
         items: [
           {
-            productId: 'frostfang-dice',
-            name: 'Frostfang Dice Set',
+            productId: 'amethyst-pendant',
+            name: 'Amethyst Crystal Pendant',
             quantity: 1,
             unitPricePence: 1800,
             lineTotalPence: 1800,

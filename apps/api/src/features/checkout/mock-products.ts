@@ -5,12 +5,12 @@ export type MockProduct = {
 };
 
 export const mockProducts: MockProduct[] = [
-  { id: 'frostfang-dice', name: 'Frostfang Dice Set', pricePence: 1800 },
-  { id: 'wyrmwatch-miniatures', name: 'Wyrmwatch Miniatures Pack', pricePence: 2400 },
-  { id: 'midnight-grimoire', name: 'Midnight Grimoire Journal', pricePence: 1200 },
-  { id: 'emberlight-paints', name: 'Emberlight Paint Set', pricePence: 3200 },
-  { id: 'lantern-grove-board', name: 'Lantern Grove Board Game', pricePence: 4500 },
-  { id: 'arcane-token-tin', name: 'Arcane Token Tin', pricePence: 1600 },
+  { id: 'amethyst-pendant', name: 'Amethyst Crystal Pendant', pricePence: 1800 },
+  { id: 'sandalwood-incense-bundle', name: 'Sandalwood Incense Bundle', pricePence: 2400 },
+  { id: 'lavender-aromatherapy-oil', name: 'Lavender Aromatherapy Oil', pricePence: 1200 },
+  { id: 'moonstone-dreamcatcher', name: 'Moonstone Dreamcatcher', pricePence: 3200 },
+  { id: 'handmade-gemstone-bracelet', name: 'Handmade Gemstone Bracelet', pricePence: 4500 },
+  { id: 'rider-waite-tarot', name: 'Rider-Waite Tarot Deck', pricePence: 1600 },
 ];
 
 export const mockProductsById = new Map(
