@@ -1,5 +1,6 @@
+import { ProductCard } from '@/components/catalogue/product-card';
 import { businessInfo, openingHours } from '@/content/business';
-import { featuredProducts } from '@/content/products';
+import { catalogueProducts } from '@/content/products';
 import { reviewHighlights } from '@/content/reviews';
 
 export default function HomePage() {
@@ -45,18 +46,19 @@ export default function HomePage() {
         </article>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-3">
-        {featuredProducts.map((product) => (
-          <article key={product.id} className="bg-card rounded-xl border p-5">
-            <p className="text-muted-foreground text-sm">Featured product</p>
-            <h3 className="mt-2 text-xl font-semibold tracking-tight">{product.name}</h3>
-            <p className="text-muted-foreground mt-2 text-sm">{product.description}</p>
-            <p className="mt-4 font-medium">{product.priceLabel}</p>
-            {product.sellingFast ? (
-              <p className="mt-2 text-sm font-medium text-orange-600">Selling fast 🔥</p>
-            ) : null}
-          </article>
-        ))}
+      <section id="catalogue" className="scroll-mt-20">
+        <div className="mb-6">
+          <h2 className="text-2xl font-semibold tracking-tight">Shop catalogue</h2>
+          <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
+            Browse highlighted stock and add items to your basket. Quantities and totals update
+            as you shop.
+          </p>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {catalogueProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
