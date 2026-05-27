@@ -26,6 +26,7 @@ type BasketContextValue = {
   resolvedLines: Array<{ product: Product; quantity: number; lineTotalPence: number }>;
   addProduct: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
+  clearBasket: () => void;
 };
 
 const BasketContext = createContext<BasketContextValue | null>(null);
@@ -39,6 +40,10 @@ export function BasketProvider({ children }: { children: ReactNode }) {
 
   const updateQuantity = useCallback((productId: string, quantity: number) => {
     setLines((current) => setLineQuantity(current, productId, quantity));
+  }, []);
+
+  const clearBasket = useCallback(() => {
+    setLines([]);
   }, []);
 
   const value = useMemo<BasketContextValue>(() => {
@@ -66,8 +71,9 @@ export function BasketProvider({ children }: { children: ReactNode }) {
       resolvedLines,
       addProduct,
       updateQuantity,
+      clearBasket,
     };
-  }, [addProduct, lines, updateQuantity]);
+  }, [addProduct, clearBasket, lines, updateQuantity]);
 
   return <BasketContext.Provider value={value}>{children}</BasketContext.Provider>;
 }

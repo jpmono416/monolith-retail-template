@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Button } from '@monolith/ui';
 import { useBasket } from '@/components/basket/basket-provider';
+import { MockCheckoutForm } from '@/components/checkout/mock-checkout-form';
 import { formatGbp } from '@/lib/basket';
 
 export function BasketView() {
@@ -66,10 +67,9 @@ export function BasketView() {
         <p className="text-muted-foreground mt-1 text-sm">
           {itemCount} {itemCount === 1 ? 'item' : 'items'}
         </p>
-        <p className="text-muted-foreground mt-4 text-sm">
-          Mock checkout arrives in a later slice — your basket is ready when it does.
-        </p>
       </div>
+
+      <MockCheckoutForm />
     </div>
   );
 }
