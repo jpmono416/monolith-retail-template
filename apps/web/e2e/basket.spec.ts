@@ -10,9 +10,11 @@ test('visitor can add products and see basket totals', async ({ page }) => {
 
   await page.getByRole('link', { name: 'Basket (2)' }).click();
   await expect(page.getByRole('heading', { name: 'Your basket' })).toBeVisible();
-  await expect(page.getByText('£42.00')).toBeVisible();
+
+  const summaryTotal = page.locator('p.text-2xl.font-semibold');
+  await expect(summaryTotal).toHaveText('£42.00');
 
   await page.getByRole('button', { name: /Increase quantity/ }).first().click();
-  await expect(page.getByText('£60.00')).toBeVisible();
+  await expect(summaryTotal).toHaveText('£60.00');
   await expect(page.getByText('3 items')).toBeVisible();
 });

@@ -1,7 +1,12 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { APP_NAME } from '@monolith/config';
 import { SiteShell } from '@/components/site-shell';
 import './globals.css';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title: `${APP_NAME} | The Enchanted Labyrinth`,

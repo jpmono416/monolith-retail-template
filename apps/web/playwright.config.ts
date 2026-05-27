@@ -16,7 +16,13 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testIgnore: /responsive\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'mobile-chrome',
+      testMatch: /responsive\.spec\.ts/,
+      use: { ...devices['Pixel 5'] },
     },
   ],
   webServer: {

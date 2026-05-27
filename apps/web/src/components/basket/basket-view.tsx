@@ -36,7 +36,7 @@ export function BasketView() {
               <p className="text-muted-foreground text-sm">{product.priceLabel} each</p>
               <p className="mt-2 font-medium">{formatGbp(lineTotalPence)}</p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex w-full items-center justify-center gap-2 sm:w-auto sm:justify-start">
               <Button
                 variant="outline"
                 size="icon"

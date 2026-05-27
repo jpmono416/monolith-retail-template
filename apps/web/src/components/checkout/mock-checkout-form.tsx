@@ -47,7 +47,7 @@ export function MockCheckoutForm() {
           payment.
         </p>
         <p className="mt-4 font-medium">Total paid (mock): {completedOrder.totalLabel}</p>
-        <Button className="mt-6" onClick={handleContinueShopping}>
+        <Button className="mt-6 w-full sm:w-auto" onClick={handleContinueShopping}>
           Continue shopping
         </Button>
       </div>
@@ -93,7 +93,11 @@ export function MockCheckoutForm() {
         </p>
       ) : null}
 
-      <Button type="submit" disabled={isSubmitting || lines.length === 0}>
+      <Button
+        type="submit"
+        className="w-full sm:w-auto"
+        disabled={isSubmitting || lines.length === 0}
+      >
         {isSubmitting ? 'Placing mock order…' : 'Place mock order'}
       </Button>
     </form>

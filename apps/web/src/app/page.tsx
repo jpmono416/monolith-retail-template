@@ -5,12 +5,12 @@ import { reviewHighlights } from '@/content/reviews';
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 py-10 md:px-8 md:py-14">
-      <section className="bg-card text-card-foreground rounded-2xl border p-8 md:p-12">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-8 sm:gap-16 sm:px-6 sm:py-10 md:px-8 md:py-14">
+      <section className="bg-card text-card-foreground rounded-2xl border p-6 sm:p-8 md:p-12">
         <p className="text-muted-foreground text-sm tracking-wide uppercase">
           Independent local game shop
         </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight break-words sm:text-4xl md:text-5xl">
           {businessInfo.name}
         </h1>
         <p className="text-muted-foreground mt-4 text-lg">{businessInfo.tagline}</p>
@@ -37,7 +37,10 @@ export default function HomePage() {
           <h2 className="text-2xl font-semibold tracking-tight">Opening hours</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {openingHours.map((entry) => (
-              <li key={entry.day} className="flex items-center justify-between gap-4">
+              <li
+                key={entry.day}
+                className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
+              >
                 <span className="text-muted-foreground">{entry.day}</span>
                 <span className="font-medium">{entry.hours}</span>
               </li>
@@ -70,7 +73,7 @@ export default function HomePage() {
               src={businessInfo.mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-72 w-full"
+              className="h-56 w-full sm:h-72"
             />
           </div>
         </article>
