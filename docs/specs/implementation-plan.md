@@ -74,3 +74,4 @@ When delegating to Cursor agents:
 - Verify email delivery
 - Capture operational observations
 - Document future reusable-pattern observations without abstracting them
+
