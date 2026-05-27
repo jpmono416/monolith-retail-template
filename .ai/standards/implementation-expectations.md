@@ -1,55 +1,168 @@
-# Implementation Expectations
+# Implementation expectations
 
-What “done” means for any change in this platform.
+This document defines operational expectations for implementation work within the Monolith AI-Native Engineering Platform.
 
-## Code quality
+The objective is:
 
-- TypeScript strict; no unexplained `any`
-- Matches naming in `docs/standards/naming-conventions.md`
-- Follows feature module layout for API
-- Server Components default on web
+- predictable implementation
+- maintainable delivery
+- repository coherence
+- operational simplicity
+- AI-agent readability
 
-## Completeness
+This document defines implementation expectations, not rigid implementation law.
 
-| Change | Required |
-|--------|----------|
-| New API endpoint | DTO, service, controller, types if shared |
-| New model | Prisma migration before service code |
-| New env var | `.env.example`, validation, configuration |
-| New queue | `QUEUE_NAMES`, processor, idempotency note |
-| New business rule | Service unit test (happy + failure) |
-| Critical UI path | Playwright E2E |
+Controlled deviations may be acceptable when operationally justified and explicitly approved.
 
-## Verification commands
+---
 
-```bash
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
-```
+# Core implementation principles
 
-Schema: `pnpm db:migrate` locally when models change.
+Implementation should:
 
-## Documentation
+- preserve repository consistency
+- favour explicit behaviour
+- optimise for maintainability
+- minimise unnecessary cognitive overhead
+- remain operationally simple
+- prefer existing patterns where reasonable
 
-- Update spec checklists in PR
-- Do not generate large unsolicited markdown files
-- Update `docs/workflows/development.md` only when local dev steps change
+The smallest correct diff wins.
 
-## PR readiness
+Repetition is acceptable until abstraction becomes operationally justified.
 
-- CI-equivalent commands pass locally
-- No secrets in diff
-- Scope matches spec slice
+---
 
-## Anti-patterns
+# Scope expectations
 
-- `// TODO: implement` in merged features
-- Empty catch blocks
-- `fetch` without typed helper in web
-- Instantiated Prisma outside `PrismaService`
+Implementation work should:
 
-## Reference
+- remain scoped to approved objectives
+- avoid unrelated architectural changes
+- avoid speculative infrastructure
+- avoid implementation expansion without validation value
 
-`.cursor/rules/agent-behaviour.mdc`, `docs/standards/coding-standards.md`
+The platform does NOT optimise for:
+
+- theoretical scalability
+- engineering aesthetics
+- premature abstraction
+- speculative systems
+- enterprise process
+
+Implementation should remain proportional to:
+
+- product stage
+- operational value
+- validation goals
+- maintenance burden
+
+---
+
+# Architecture expectations
+
+Implementation should:
+
+- preserve repository boundaries
+- avoid parallel systems
+- avoid hidden coupling
+- favour understandable structures
+
+Reference implementation structures may guide consistency, but should not become rigid doctrine.
+
+Additional complexity must justify:
+
+- operational value
+- implementation cost
+- long-term maintenance impact
+
+---
+
+# AI-agent expectations
+
+AI agents should:
+
+- read relevant context before implementation
+- preserve governance consistency
+- follow existing repository conventions
+- escalate architectural uncertainty
+- avoid uncontrolled drift
+
+If a deviation appears beneficial:
+
+- explain operational reasoning
+- explain tradeoffs
+- explain maintenance implications
+- request approval before implementation
+
+Do NOT:
+
+- autonomously redesign architecture
+- introduce speculative abstractions
+- silently expand infrastructure
+- create governance duplication
+
+---
+
+# Verification expectations
+
+Implementation work should include proportional verification.
+
+Potential verification may include:
+
+- linting
+- type checking
+- tests
+- build validation
+- manual behavioural verification
+
+Verification depth should remain proportional to:
+
+- implementation complexity
+- operational risk
+- validation importance
+
+Avoid unnecessary testing infrastructure.
+
+---
+
+# Documentation expectations
+
+Implementation work should:
+
+- preserve documentation consistency
+- update operational context when relevant
+- document important approved deviations
+- document reusable operational observations when valuable
+
+Documentation should remain:
+
+- lightweight
+- operational
+- maintainable
+- high-signal
+
+Avoid:
+
+- governance bloat
+- duplicated doctrine
+- speculative process expansion
+
+---
+
+# Operational philosophy
+
+The platform exists to:
+
+- accelerate product delivery
+- support maintainable AI-assisted implementation
+- preserve operational clarity
+- reduce long-term cognitive overhead
+
+The platform does NOT exist to:
+
+- become a framework product
+- maximise abstraction
+- optimise for theoretical architecture purity
+- simulate enterprise engineering systems
+
