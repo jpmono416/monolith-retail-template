@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Playfair_Display, Source_Sans_3 } from 'next/font/google';
+import { APP_NAME } from '@monolith/config';
 import { SiteShell } from '@/components/site-shell';
 import './globals.css';
-
-const APP_NAME = 'Monolith';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
