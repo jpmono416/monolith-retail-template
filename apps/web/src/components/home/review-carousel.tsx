@@ -6,27 +6,28 @@ import { reviewHighlights } from '@/content/reviews';
 const ROTATION_MS = 8000;
 
 export function ReviewCarousel() {
-  if (reviewHighlights.length === 0) {
-    return null;
-  }
-
+  const hasReviews = reviewHighlights.length > 0;
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   const goToNext = useCallback(() => {
+    if (!hasReviews) {
+      return;
+    }
+
     setActiveIndex((current) => (current + 1) % reviewHighlights.length);
-  }, []);
+  }, [hasReviews]);
 
   useEffect(() => {
-    if (isPaused) {
+    if (isPaused || !hasReviews) {
       return;
     }
 
     const timer = window.setInterval(goToNext, ROTATION_MS);
     return () => window.clearInterval(timer);
-  }, [goToNext, isPaused]);
+  }, [goToNext, hasReviews, isPaused]);
 
-  const activeReview = reviewHighlights[activeIndex];
+  const activeReview = hasReviews ? (reviewHighlights[activeIndex] ?? reviewHighlights[0]) : null;
 
   return (
     <section
@@ -64,6 +65,9 @@ export function ReviewCarousel() {
           </article>
         ))}
       </div>
+      {!hasReviews ? (
+        <p className="text-muted-foreground">No reviews available yet.</p>
+      ) : null}
       <div className="mt-6 flex items-center gap-2" role="tablist" aria-label="Review slides">
         {reviewHighlights.map((review, index) => (
           <button
@@ -83,7 +87,7 @@ export function ReviewCarousel() {
         ))}
       </div>
       <p className="sr-only" aria-live="polite">
-        Review by {activeReview.author}
+        {activeReview ? `Review by ${activeReview.author}` : 'No review available'}
       </p>
     </section>
   );
