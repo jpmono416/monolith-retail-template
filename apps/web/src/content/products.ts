@@ -1,3 +1,6 @@
+import { mockCatalogueProducts } from '@monolith/types';
+import { formatGbp } from '@/lib/basket';
+
 export type Product = {
   id: string;
   name: string;
@@ -5,58 +8,70 @@ export type Product = {
   pricePence: number;
   priceLabel: string;
   sellingFast: boolean;
+  imageSrc: string;
+  imageAlt: string;
 };
 
-export const catalogueProducts: Product[] = [
-  {
-    id: 'amethyst-pendant',
-    name: 'Amethyst Crystal Pendant',
-    description: 'Polished amethyst on a silver-tone chain, ready to wear.',
-    pricePence: 1800,
-    priceLabel: '£18.00',
+type ProductPresentation = Omit<Product, 'id' | 'name' | 'pricePence' | 'priceLabel'>;
+
+const productPresentationById: Record<string, ProductPresentation> = {
+  'agate-star': {
+    description:
+      'A polished agate star with natural banding — a tactile piece for display or gifting.',
     sellingFast: true,
+    imageSrc: '/images/products/agate-star.png',
+    imageAlt: 'Polished agate star with natural banding',
   },
-  {
-    id: 'sandalwood-incense-bundle',
-    name: 'Sandalwood Incense Bundle',
-    description: 'Hand-rolled sticks with a warm, woody aroma for home rituals.',
-    pricePence: 2400,
-    priceLabel: '£24.00',
+  'amethyst-box': {
+    description:
+      'A keepsake box filled with amethyst points and chips — ready to open or give.',
     sellingFast: false,
+    imageSrc: '/images/products/amethyst-box.png',
+    imageAlt: 'Keepsake box of amethyst crystals',
   },
-  {
-    id: 'lavender-aromatherapy-oil',
-    name: 'Lavender Aromatherapy Oil',
-    description: '10ml essential oil blend for diffusers and pulse-point use.',
-    pricePence: 1200,
-    priceLabel: '£12.00',
+  'glass-elephant': {
+    description: 'A hand-finished glass elephant figurine with a gentle, luminous character.',
     sellingFast: true,
+    imageSrc: '/images/products/glass-elephant.png',
+    imageAlt: 'Glass elephant figurine',
   },
-  {
-    id: 'moonstone-dreamcatcher',
-    name: 'Moonstone Dreamcatcher',
-    description: 'Handwoven hoop with feathers and moonstone accents.',
-    pricePence: 3200,
-    priceLabel: '£32.00',
+  'stained-glass-raven': {
+    description:
+      'A stained glass raven panel with rich colour — striking in a window or on a stand.',
     sellingFast: false,
+    imageSrc: '/images/products/stained-glass-raven.png',
+    imageAlt: 'Stained glass raven panel',
   },
-  {
-    id: 'handmade-gemstone-bracelet',
-    name: 'Handmade Gemstone Bracelet',
-    description: 'Locally made stretch bracelet with mixed natural stones.',
-    pricePence: 4500,
-    priceLabel: '£45.00',
+  'crystal-frog-family': {
+    description:
+      'A charming set of crystal frogs in graduated sizes — playful and giftable.',
     sellingFast: true,
+    imageSrc: '/images/products/crystal-frog-family.png',
+    imageAlt: 'Set of crystal frog figurines',
   },
-  {
-    id: 'rider-waite-tarot',
-    name: 'Rider-Waite Tarot Deck',
-    description: 'Classic 78-card deck for readings and divination practice.',
-    pricePence: 1600,
-    priceLabel: '£16.00',
+  'shrooms-bag': {
+    description:
+      'A cotton tote with a whimsical mushroom print — practical for market days and gifts.',
     sellingFast: false,
+    imageSrc: '/images/products/shrooms-bag.png',
+    imageAlt: 'Tote bag with mushroom print',
   },
-];
+};
+
+export const catalogueProducts: Product[] = mockCatalogueProducts.map((base) => {
+  const presentation = productPresentationById[base.id];
+  if (!presentation) {
+    throw new Error(`Missing web presentation for catalogue product: ${base.id}`);
+  }
+
+  return {
+    id: base.id,
+    name: base.name,
+    pricePence: base.pricePence,
+    priceLabel: formatGbp(base.pricePence),
+    ...presentation,
+  };
+});
 
 const productById = new Map(catalogueProducts.map((product) => [product.id, product]));
 

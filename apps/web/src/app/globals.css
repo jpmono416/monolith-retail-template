@@ -28,4 +28,49 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 30 12% 8%;
+    --foreground: 40 25% 93%;
+    --card: 32 10% 12%;
+    --card-foreground: 40 25% 93%;
+    --popover: 32 10% 12%;
+    --popover-foreground: 40 25% 93%;
+    --primary: 142 22% 32%;
+    --primary-foreground: 42 35% 94%;
+    --secondary: 32 14% 18%;
+    --secondary-foreground: 40 25% 93%;
+    --muted: 32 10% 16%;
+    --muted-foreground: 35 12% 68%;
+    --accent: 35 28% 42%;
+    --accent-foreground: 42 35% 94%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 32 10% 22%;
+    --input: 32 10% 22%;
+    --ring: 142 22% 42%;
+    --radius: 0.625rem;
+  }
+
+  body {
+    @apply font-sans;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal tracking-tight;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
 }

@@ -23,8 +23,8 @@ test('mobile visitor can add to basket and complete mock checkout', async ({ pag
         totalLabel: '£18.00',
         items: [
           {
-            productId: 'amethyst-pendant',
-            name: 'Amethyst Crystal Pendant',
+            productId: 'agate-star',
+            name: 'Agate Star',
             quantity: 1,
             unitPricePence: 1800,
             lineTotalPence: 1800,

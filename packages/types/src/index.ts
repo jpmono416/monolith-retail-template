@@ -1,3 +1,8 @@
+export {
+  mockCatalogueProducts,
+  type MockCatalogueProduct,
+} from './mock-catalogue';
+
 export type ApiHealthResponse = {
   status: 'ok';
   timestamp: string;

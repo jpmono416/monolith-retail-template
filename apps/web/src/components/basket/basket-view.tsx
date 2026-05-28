@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@monolith/ui';
 import { useBasket } from '@/components/basket/basket-provider';
@@ -31,10 +32,21 @@ export function BasketView() {
             key={product.id}
             className="bg-card text-card-foreground flex flex-col gap-4 rounded-xl border p-5 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div>
-              <h2 className="text-lg font-semibold">{product.name}</h2>
-              <p className="text-muted-foreground text-sm">{product.priceLabel} each</p>
-              <p className="mt-2 font-medium">{formatGbp(lineTotalPence)}</p>
+            <div className="flex min-w-0 flex-1 items-start gap-4">
+              <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-md bg-muted/30 sm:h-20 sm:w-24">
+                <Image
+                  src={product.imageSrc}
+                  alt={product.imageAlt}
+                  fill
+                  sizes="96px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-lg font-semibold leading-snug">{product.name}</h2>
+                <p className="text-muted-foreground text-sm">{product.priceLabel} each</p>
+                <p className="mt-2 font-medium">{formatGbp(lineTotalPence)}</p>
+              </div>
             </div>
             <div className="flex w-full items-center justify-center gap-2 sm:w-auto sm:justify-start">
               <Button
