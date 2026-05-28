@@ -1,34 +1,23 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { createTransport, type Transporter } from 'nodemailer';
 import type { AppConfig } from '@/config/configuration';
 import type { MockOrderResponse } from '@monolith/types';
-
-type SmtpConfig = {
-  host?: string;
-  port: number;
-  secure: boolean;
-  user?: string;
-  pass?: string;
-};
 
 @Injectable()
 export class CheckoutEmailService {
   private readonly logger = new Logger(CheckoutEmailService.name);
-  private readonly transporter: Transporter;
+  private readonly resendApiKey: string;
   private readonly fromAddress: string;
   private readonly storeAddress: string;
 
   constructor(private readonly config: ConfigService<AppConfig, true>) {
     this.fromAddress = this.config.get('mailFrom', { infer: true });
     this.storeAddress = this.config.get('storeOrderEmail', { infer: true });
-
-    const smtp = this.config.get('smtp', { infer: true });
-    this.transporter = this.createTransporter(smtp);
+    this.resendApiKey = this.config.get('resendApiKey', { infer: true });
   }
 
   async sendOrderEmails(order: MockOrderResponse): Promise<void> {
-    await this.transporter.sendMail({
+    await this.sendWithResend({
       from: this.fromAddress,
       to: order.email,
       subject: `Your mock order ${order.orderId} with The Enchanted Labyrinth`,
@@ -36,7 +25,7 @@ export class CheckoutEmailService {
     });
     this.logger.log(`email sent successfully type=customer orderId=${order.orderId}`);
 
-    await this.transporter.sendMail({
+    await this.sendWithResend({
       from: this.fromAddress,
       to: this.storeAddress,
       subject: `New mock order received (${order.orderId})`,
@@ -45,20 +34,24 @@ export class CheckoutEmailService {
     this.logger.log(`email sent successfully type=store orderId=${order.orderId}`);
   }
 
-  private createTransporter(smtp: SmtpConfig): Transporter {
-    if (smtp.host) {
-      return createTransport({
-        host: smtp.host,
-        port: smtp.port,
-        secure: smtp.secure,
-        auth: smtp.user && smtp.pass ? { user: smtp.user, pass: smtp.pass } : undefined,
-      });
-    }
+  private async sendWithResend(payload: {
+    from: string;
+    to: string;
+    subject: string;
+    text: string;
+  }): Promise<void> {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${this.resendApiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
 
-    this.logger.warn(
-      'SMTP_HOST not configured; using json transport for local mock email output',
-    );
-    return createTransport({ jsonTransport: true });
+    if (!response.ok) {
+      throw new Error(`Resend API request failed with status ${response.status}`);
+    }
   }
 
   private buildCustomerText(order: MockOrderResponse): string {

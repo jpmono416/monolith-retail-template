@@ -38,25 +38,9 @@ class EnvironmentVariables {
   @IsString()
   STORE_ORDER_EMAIL?: string;
 
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
-  SMTP_HOST?: string;
-
-  @IsOptional()
-  @IsString()
-  SMTP_PORT?: string;
-
-  @IsOptional()
-  @IsString()
-  SMTP_SECURE?: string;
-
-  @IsOptional()
-  @IsString()
-  SMTP_USER?: string;
-
-  @IsOptional()
-  @IsString()
-  SMTP_PASS?: string;
+  RESEND_API_KEY!: string;
 }
 
 export function validate(config: Record<string, unknown>) {
