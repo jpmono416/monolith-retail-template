@@ -6,6 +6,10 @@ import { reviewHighlights } from '@/content/reviews';
 const ROTATION_MS = 8000;
 
 export function ReviewCarousel() {
+  if (reviewHighlights.length === 0) {
+    return null;
+  }
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
