@@ -6,15 +6,14 @@ export function VisitSection() {
       <div className="mb-8 max-w-2xl">
         <h2 className="text-2xl sm:text-3xl">Visit us</h2>
         <p className="text-muted-foreground mt-3 leading-relaxed">
-          Find us on St Alkmond&apos;s Place in Shrewsbury town centre — a short walk from the
-          market square.
+          In the heart of Shrewsbury town centre — easy to find and always worth a visit.
         </p>
       </div>
 
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
         <div className="overflow-hidden rounded-xl border border-border/60">
           <iframe
-            title="The Enchanted Labyrinth location map"
+            title="Your local shop location map"
             src={businessInfo.mapEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

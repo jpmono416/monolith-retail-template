@@ -33,7 +33,7 @@ describe('CheckoutEmailService', () => {
 
     const service = new CheckoutEmailService({
       get: (key: string) => {
-        if (key === 'mailFrom') return 'The Enchanted Labyrinth <orders@enchanted-labyrinth.local>';
+        if (key === 'mailFrom') return 'Your local shop <orders@yourbusiness.com>';
         if (key === 'storeOrderEmail') return 'store@example.com';
         if (key === 'resendApiKey') return 're_test_123';
         return undefined;
@@ -60,7 +60,7 @@ describe('CheckoutEmailService', () => {
 
     const service = new CheckoutEmailService({
       get: (key: string) => {
-        if (key === 'mailFrom') return 'The Enchanted Labyrinth <orders@enchanted-labyrinth.local>';
+        if (key === 'mailFrom') return 'Your local shop <orders@yourbusiness.com>';
         if (key === 'storeOrderEmail') return 'store@example.com';
         if (key === 'resendApiKey') return 're_test_123';
         return undefined;

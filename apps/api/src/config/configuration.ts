@@ -21,7 +21,7 @@ export default (): AppConfig => ({
   redisUrl: process.env.REDIS_URL ?? 'redis://localhost:6379',
   bullmqPrefix: process.env.BULLMQ_PREFIX ?? 'monolith',
   logLevel: process.env.LOG_LEVEL ?? 'info',
-  mailFrom: process.env.MAIL_FROM ?? 'The Enchanted Labyrinth <orders@enchanted-labyrinth.local>',
-  storeOrderEmail: process.env.STORE_ORDER_EMAIL ?? 'store@enchanted-labyrinth.local',
+  mailFrom: process.env.MAIL_FROM ?? 'Your local shop <orders@yourbusiness.com>',
+  storeOrderEmail: process.env.STORE_ORDER_EMAIL ?? 'hello@yourbusiness.com',
   resendApiKey: process.env.RESEND_API_KEY ?? '',
 });

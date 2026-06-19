@@ -22,9 +22,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: `${APP_NAME} | The Enchanted Labyrinth`,
+  title: `${APP_NAME} | Your local shop`,
   description:
-    'Discover The Enchanted Labyrinth on St Alkmond\'s Place, Shrewsbury — crystals, incense, jewellery, gifts and a welcoming mystical shop experience.',
+    'Discover something special at your local shop in Shrewsbury — carefully selected pieces, thoughtful service and a welcoming independent retail experience.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
