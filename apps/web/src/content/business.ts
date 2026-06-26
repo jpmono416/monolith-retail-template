@@ -1,16 +1,16 @@
-/** St Alkmond's Place — coordinates pin a single location (text search shows many area businesses). */
+/** Shrewsbury town centre — example coordinates for the map embed. */
 const mapCoordinates = { lat: 52.707933, lng: -2.752406 } as const;
 
 export const businessInfo = {
-  name: 'The Enchanted Labyrinth',
-  tagline: 'Spells, crystals and gifts in the heart of Shrewsbury',
+  name: 'Your local shop',
+  tagline: 'Carefully selected pieces in the heart of Shrewsbury',
   heroTagline:
-    'An independent mystical gift shop on St Alkmond\'s Place — crystals, incense, jewellery and curious treasures.',
+    'Independent, welcoming and proudly local — thoughtful service and quality products in the heart of Shrewsbury.',
   heroImageSrc: '/images/store-front.png',
-  addressLine1: "3 St Alkmond's Place",
-  addressLine2: 'Shrewsbury, SY1 1UJ',
-  phone: '01743 588878',
-  email: 'hello@enchanted-labyrinth.example',
+  addressLine1: 'In the heart of Shrewsbury',
+  addressLine2: 'Shrewsbury',
+  phone: '01234 567890',
+  email: 'hello@yourbusiness.com',
   mapCoordinates,
   mapEmbedUrl: `https://www.google.com/maps?q=${mapCoordinates.lat},${mapCoordinates.lng}&hl=en&z=17&output=embed`,
 } as const;

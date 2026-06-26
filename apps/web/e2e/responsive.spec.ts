@@ -4,7 +4,7 @@ test('mobile visitor can browse homepage and catalogue', async ({ page }) => {
   await page.goto('/');
 
   await expect(
-    page.getByRole('heading', { name: 'The Enchanted Labyrinth', level: 1 }),
+    page.getByRole('heading', { name: 'Your local shop', level: 1 }),
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Shop catalogue' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Catalogue' })).toBeVisible();

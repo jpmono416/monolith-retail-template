@@ -20,7 +20,7 @@ export class CheckoutEmailService {
     await this.sendWithResend({
       from: this.fromAddress,
       to: order.email,
-      subject: `Your mock order ${order.orderId} with The Enchanted Labyrinth`,
+      subject: `Your mock order ${order.orderId} with Your local shop`,
       text: this.buildCustomerText(order),
     });
     this.logger.log(`email sent successfully type=customer orderId=${order.orderId}`);
@@ -60,7 +60,7 @@ export class CheckoutEmailService {
       .join('\n');
 
     return [
-      'Thanks for your mock checkout at The Enchanted Labyrinth.',
+      'Thanks for your mock checkout at Your local shop.',
       '',
       `Order reference: ${order.orderId}`,
       lines,
