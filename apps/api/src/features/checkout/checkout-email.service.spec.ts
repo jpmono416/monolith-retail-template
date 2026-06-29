@@ -5,15 +5,15 @@ const orderFixture = {
   orderId: 'MOCK-1',
   email: 'customer@example.com',
   itemCount: 1,
-  totalPence: 1800,
-  totalLabel: '£18.00',
+  totalPence: 2200,
+  totalLabel: '£22.00',
   items: [
     {
-      productId: 'agate-star',
-      name: 'Agate Star',
+      productId: 'ceramic-mug',
+      name: 'Handmade Ceramic Mug',
       quantity: 1,
-      unitPricePence: 1800,
-      lineTotalPence: 1800,
+      unitPricePence: 2200,
+      lineTotalPence: 2200,
     },
   ],
 };

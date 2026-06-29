@@ -9,13 +9,13 @@ describe('CheckoutService', () => {
 
     const result = await service.createMockOrder({
       email: 'customer@example.com',
-      items: [{ productId: 'agate-star', quantity: 2 }],
+      items: [{ productId: 'ceramic-mug', quantity: 2 }],
     });
 
     expect(result.email).toBe('customer@example.com');
     expect(result.itemCount).toBe(2);
-    expect(result.totalPence).toBe(3600);
-    expect(result.totalLabel).toBe('£36.00');
+    expect(result.totalPence).toBe(4400);
+    expect(result.totalLabel).toBe('£44.00');
     expect(sendOrderEmails).toHaveBeenCalledTimes(1);
   });
 
@@ -40,7 +40,7 @@ describe('CheckoutService', () => {
     await expect(
       service.createMockOrder({
         email: 'customer@example.com',
-        items: [{ productId: 'agate-star', quantity: 1 }],
+        items: [{ productId: 'ceramic-mug', quantity: 1 }],
       }),
     ).rejects.toBeInstanceOf(InternalServerErrorException);
   });

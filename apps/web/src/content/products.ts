@@ -15,46 +15,47 @@ export type Product = {
 type ProductPresentation = Omit<Product, 'id' | 'name' | 'pricePence' | 'priceLabel'>;
 
 const productPresentationById: Record<string, ProductPresentation> = {
-  'agate-star': {
+  'ceramic-mug': {
     description:
-      'A polished agate star with natural banding — a tactile piece for display or gifting.',
+      'A handcrafted stoneware mug with a glazed finish in soft earthy colours. Each one has slight variations, making every piece unique.',
     sellingFast: true,
-    imageSrc: '/images/products/agate-star.png',
-    imageAlt: 'Polished agate star with natural banding',
+    imageSrc: '/images/products/product-mug.png',
+    imageAlt: 'Handmade ceramic mug with a glazed earthy finish',
   },
-  'amethyst-box': {
+  'soy-candle': {
     description:
-      'A keepsake box filled with amethyst points and chips — ready to open or give.',
-    sellingFast: false,
-    imageSrc: '/images/products/amethyst-box.png',
-    imageAlt: 'Keepsake box of amethyst crystals',
-  },
-  'glass-elephant': {
-    description: 'A hand-finished glass elephant figurine with a gentle, luminous character.',
+      'A hand-poured candle in a reusable glass jar with natural fragrances such as lavender, cedarwood or vanilla.',
     sellingFast: true,
-    imageSrc: '/images/products/glass-elephant.png',
-    imageAlt: 'Glass elephant figurine',
+    imageSrc: '/images/products/product-candle.png',
+    imageAlt: 'Scented soy candle in a reusable glass jar',
   },
-  'stained-glass-raven': {
+  'serving-board': {
     description:
-      'A stained glass raven panel with rich colour — striking in a window or on a stand.',
+      'A solid oak serving board with rounded edges, suitable for entertaining or everyday kitchen use.',
     sellingFast: false,
-    imageSrc: '/images/products/stained-glass-raven.png',
-    imageAlt: 'Stained glass raven panel',
+    imageSrc: '/images/products/product-board.png',
+    imageAlt: 'Solid oak wooden serving board with rounded edges',
   },
-  'crystal-frog-family': {
+  'wool-scarf': {
     description:
-      'A charming set of crystal frogs in graduated sizes — playful and giftable.',
+      'A warm knitted scarf made from soft wool in neutral seasonal colours with a simple timeless pattern.',
     sellingFast: true,
-    imageSrc: '/images/products/crystal-frog-family.png',
-    imageAlt: 'Set of crystal frog figurines',
+    imageSrc: '/images/products/product-scarf.png',
+    imageAlt: 'Knitted wool scarf in neutral seasonal colours',
   },
-  'shrooms-bag': {
+  'artisan-notebook': {
     description:
-      'A cotton tote with a whimsical mushroom print — practical for market days and gifts.',
+      'A fabric-bound notebook with recycled paper pages, designed for journalling, sketching or everyday notes.',
     sellingFast: false,
-    imageSrc: '/images/products/shrooms-bag.png',
-    imageAlt: 'Tote bag with mushroom print',
+    imageSrc: '/images/products/product-notebook.png',
+    imageAlt: 'Fabric-bound artisan notebook with recycled paper pages',
+  },
+  'house-plant': {
+    description:
+      'A healthy potted house plant presented in a minimalist ceramic pot, ideal for brightening homes or workspaces.',
+    sellingFast: true,
+    imageSrc: '/images/products/product-plant.png',
+    imageAlt: 'Indoor house plant in a minimalist ceramic pot',
   },
 };
 

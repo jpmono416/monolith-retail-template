@@ -6,10 +6,10 @@ export type MockCatalogueProduct = {
 
 /** Canonical mock shop catalogue — keep API checkout and web catalogue in sync. */
 export const mockCatalogueProducts: readonly MockCatalogueProduct[] = [
-  { id: 'agate-star', name: 'Agate Star', pricePence: 1800 },
-  { id: 'amethyst-box', name: 'Amethyst Box', pricePence: 2400 },
-  { id: 'glass-elephant', name: 'Glass Elephant', pricePence: 1200 },
-  { id: 'stained-glass-raven', name: 'Stained Glass Raven', pricePence: 3200 },
-  { id: 'crystal-frog-family', name: 'Crystal Frog Family', pricePence: 4500 },
-  { id: 'shrooms-bag', name: 'Shrooms Bag', pricePence: 1600 },
+  { id: 'ceramic-mug', name: 'Handmade Ceramic Mug', pricePence: 2200 },
+  { id: 'soy-candle', name: 'Scented Soy Candle', pricePence: 1800 },
+  { id: 'serving-board', name: 'Wooden Serving Board', pricePence: 3500 },
+  { id: 'wool-scarf', name: 'Knitted Wool Scarf', pricePence: 2800 },
+  { id: 'artisan-notebook', name: 'Artisan Notebook', pricePence: 1400 },
+  { id: 'house-plant', name: 'Indoor House Plant', pricePence: 2400 },
 ] as const;
